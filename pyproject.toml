@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-response-grader"
+version = "0.1.0"
+description = "Local-first Python CLI that grades AI responses against a rubric using a configurable OpenAI-compatible endpoint (default Ollama). Results are saved locally."
+requires-python = ">=3.9"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["llm", "ollama", "grading", "rubric", "cli", "local-ai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+]
+
+[project.scripts]
+ai-response-grader = "ai_response_grader_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ai_response_grader_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
